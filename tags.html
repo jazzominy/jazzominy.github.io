@@ -6,19 +6,40 @@ permalink: /tags/
 ---
 
 <article class="tags">
-	<h1>Tags</h1>
-		{% assign sorted_tags = site.tags | sort %}
-		
-		<div class="tag-list">
-			{% for tag in sorted_tags %}
-			<div class="tag-box">
-				<div class="tag">{{ tag[0] }}</div>
-				<ul>
-					{% for post in tag[1] %}
-					<li><a href="{{ post.url }}">{{ post.title }}</a></li>
-					{% endfor %}
-				</ul>
-			</div>
-			{% endfor %}
+	{% assign sorted_tags = site.tags | sort %}
+	<header class="page-header">
+		<div class="page-title-row">
+			<h1>Tags</h1>
+			<span class="count-badge">{{ sorted_tags.size }} topics</span>
 		</div>
+		<p class="page-subtitle">Explore posts grouped by topic and web platform feature.</p>
+	</header>
+
+	<nav class="tag-cloud" aria-label="Jump to tag">
+		{% for tag in sorted_tags %}
+			<a class="tag-cloud-pill" href="#tag-{{ tag[0] | slugify }}">
+				<span>#{{ tag[0] }}</span>
+				<span class="pill-count">{{ tag[1].size }}</span>
+			</a>
+		{% endfor %}
+	</nav>
+
+	<div class="tag-list">
+		{% for tag in sorted_tags %}
+		<section class="tag-box" id="tag-{{ tag[0] | slugify }}">
+			<header class="tag-box-header">
+				<a class="tag" href="/tags/{{ tag[0] | slugify }}/">#{{ tag[0] }}</a>
+				<span class="tag-count">{{ tag[1].size }}</span>
+			</header>
+			<ul>
+				{% for post in tag[1] %}
+				<li>
+					<a href="{{ post.url }}">{{ post.title }}</a>
+					<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y" }}</time>
+				</li>
+				{% endfor %}
+			</ul>
+		</section>
+		{% endfor %}
+	</div>
 </article>

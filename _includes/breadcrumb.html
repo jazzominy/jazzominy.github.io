@@ -1,6 +1,14 @@
 <nav class="breadcrumb" aria-label="Breadcrumb">
-	<span><a href="/">Home</a></span>
-	{% if page.title != "Home" %}
-		<span class="page-title">{{page.title}}</span>
+	<a href="/">Home</a>
+	{% if page.layout == "post" %}
+		<span class="crumb-sep" aria-hidden="true">/</span>
+		<a href="/archive/">Posts</a>
+	{% elsif page.layout == "tag" %}
+		<span class="crumb-sep" aria-hidden="true">/</span>
+		<a href="/tags/">Tags</a>
+	{% endif %}
+	{% if page.title and page.title != "Home" %}
+		<span class="crumb-sep" aria-hidden="true">/</span>
+		<span class="page-title" aria-current="page">{{ page.title }}</span>
 	{% endif %}
 </nav>

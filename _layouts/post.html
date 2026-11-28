@@ -5,19 +5,63 @@ layout: default
 <link rel="stylesheet" href="/assets/css/prism.css">
 <script type="text/javascript" src="/assets/js/prism.js"></script>
 
-<article class="post">
-    <header class="post-header">
-        <h1>{{ page.title }}</h1>
-        <i class="fa-solid fa-calendar-days"></i>
-        <time datetime="{{ page.date | date_to_string }}">
-            {{ page.date | date_to_string }} - {{ page.author }}
-        </time>
-    </header>
-    <div class="post-content">
-        {{ content }}
-    </div>
+{% assign words = content | number_of_words %}
+{% assign reading_time = words | divided_by: 200 %}
+{% if reading_time < 1 %}{% assign reading_time = 1 %}{% endif %}
 
-    <script type="module" src="/assets/js/copy-to-clipboard.js"></script>
-    <script type="module" src="/assets/js/scroll-progress.js"></script>
-        
+<article class="post">
+	<header class="post-header">
+		<div class="post-meta">
+			<span class="meta-item">
+				<i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+				<time datetime="{{ page.date | date_to_xmlschema }}">
+					{{ page.date | date: "%b %-d, %Y" }}
+				</time>
+			</span>
+			<span class="meta-dot" aria-hidden="true">&middot;</span>
+			<span class="meta-item">{{ page.author | default: site.author }}</span>
+			<span class="meta-dot" aria-hidden="true">&middot;</span>
+			<span class="meta-item">
+				<i class="fa-regular fa-clock" aria-hidden="true"></i>
+				{{ reading_time }} min read
+			</span>
+		</div>
+
+		<h1>{{ page.title }}</h1>
+
+		{% if page.tags.size > 0 %}
+		<div class="post-tags">
+			{% for tag in page.tags %}
+				<a href="/tags/{{ tag | slugify }}/" class="tag-pill">#{{ tag }}</a>
+			{% endfor %}
+		</div>
+		{% endif %}
+	</header>
+
+	<div class="post-content">
+		{{ content }}
+	</div>
+
+	{% if page.previous.url or page.next.url %}
+	<nav class="post-nav" aria-label="Post navigation">
+		{% if page.previous.url %}
+		<a class="post-nav-card prev" href="{{ page.previous.url }}">
+			<span class="post-nav-label">&larr; Previous post</span>
+			<span class="post-nav-title">{{ page.previous.title }}</span>
+		</a>
+		{% else %}
+		<div></div>
+		{% endif %}
+
+		{% if page.next.url %}
+		<a class="post-nav-card next" href="{{ page.next.url }}">
+			<span class="post-nav-label">Next post &rarr;</span>
+			<span class="post-nav-title">{{ page.next.title }}</span>
+		</a>
+		{% endif %}
+	</nav>
+	{% endif %}
+
+	<script type="module" src="/assets/js/copy-to-clipboard.js"></script>
+	<script type="module" src="/assets/js/scroll-progress.js"></script>
 </article>

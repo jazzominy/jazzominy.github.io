@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en">
 	<head>
-		<title>📝{{ page.title }}</title>
+		<title>{% if page.title and page.title != "Home" %}{{ page.title }} · Jasmine Hirpara{% else %}Jasmine Hirpara · UI Developer{% endif %}</title>
 		<link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
 		<link rel="preload" as="style" href="/assets/css/style.css">
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="author" content="{{ site.author }}">
-		<meta name="description" content="{{ page.excerpt }}">
-		<meta property="og:description" content="{{ page.excerpt }}">
+		<meta name="description" content="{{ page.excerpt | strip_html | strip_newlines | escape }}">
+		<meta property="og:description" content="{{ page.excerpt | strip_html | strip_newlines | escape }}">
 		<meta property="og:url" content="{{ site.url }}{{ page.url }}">
 		<meta property="og:title" content="{{ page.title }}">
 		{% if page.date %}
@@ -18,9 +18,8 @@
 		<link rel="canonical" href="{{ site.url }}{{ page.url }}">
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
 		<style>
-			body {
-				background: repeating-linear-gradient(35deg, #263238, #263238 2px, #5588aa1a 0, #5588aa1a 4px);
-				background-color: #253237;
+			html, body {
+				background-color: #0b1017;
 			}
 		</style>
 		<link rel="stylesheet" href="/assets/css/style.css">
@@ -28,16 +27,19 @@
 		<script defer data-domain="jazzominy.dev" src="https://plausible.io/js/script.js"></script>
 		<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 		{% endif %}
-
 	</head>
 
 	<body>
-		{% include breadcrumb.html %}
-		{% include sidebar.html %}
-		<main>
-			{{ content }}
-
-			{% include footer.html %}
+		<div class="ambient-bg" aria-hidden="true"></div>
+		{% include header.html %}
+		<main class="site-main">
+			<div class="site-container">
+				{% if page.url != "/" %}
+					{% include breadcrumb.html %}
+				{% endif %}
+				{{ content }}
+			</div>
 		</main>
+		{% include footer.html %}
 	</body>
 </html>
