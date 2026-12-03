@@ -1,9 +1,13 @@
-const main = document.querySelector('main');
+const bar = document.querySelector('.reading-progress');
 
-main.classList.add('show-progress-bar');
-main.style.setProperty('--progress', '0%');
+if (bar && !CSS.supports('animation-timeline: scroll()')) {
+	const updateProgress = () => {
+		const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+		const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+		bar.style.transform = `scaleX(${progress})`;
+	};
 
-main.addEventListener('scroll', () => {
-	const progress = Math.round((main.scrollTop / (main.scrollHeight - main.clientHeight)) * 100);
-	main.style.setProperty('--progress', `${progress}%`);
-});
+	updateProgress();
+	window.addEventListener('scroll', updateProgress, { passive: true });
+	window.addEventListener('resize', updateProgress, { passive: true });
+}

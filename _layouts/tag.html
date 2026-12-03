@@ -2,17 +2,28 @@
 layout: default
 ---
 
-<section class="tag">
-    <h2 class="tag-title">Posts related to <i>{{ page.tag }}</i></h2>
-    
-    <ul>
-        {% for post in site.posts %}
-            {% if post.tags contains page.tag %}
-                <li>
-                    <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
-                    <p>{{ post.excerpt }}</p>
-                </li>
-            {% endif %}
-        {% endfor %}
-    </ul>
+{% assign tagged_posts = site.tags[page.tag] %}
+<section class="tag-page">
+	<header class="page-header">
+		<a href="/tags/" class="back-link">&larr; All tags</a>
+		<div class="tag-heading-row">
+			<h1><span class="hash">#</span>{{ page.tag }}</h1>
+			<span class="count-badge">{{ tagged_posts.size }} {% if tagged_posts.size == 1 %}post{% else %}posts{% endif %}</span>
+		</div>
+	</header>
+
+	<ul class="tag-post-list">
+		{% for post in site.posts %}
+			{% if post.tags contains page.tag %}
+			<li class="tag-post-card">
+				<time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">
+					{{ post.date | date: "%b %-d, %Y" }}
+				</time>
+				<h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
+				<p>{{ post.excerpt | strip_html }}</p>
+				<a class="read-more" href="{{ post.url }}">Read article <span aria-hidden="true">&rarr;</span></a>
+			</li>
+			{% endif %}
+		{% endfor %}
+	</ul>
 </section>

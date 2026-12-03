@@ -1,18 +1,118 @@
-section.posts {
-	padding: 0 2.5rem;
+@use "mixins";
 
-	ul {
-		padding-left: 0;
+.posts-archive {
+	.archive-timeline {
+		display: flex;
+		flex-direction: column;
+		gap: 2.5rem;
+	}
 
-		li {
-			margin-bottom: 1rem;
-			display: flex;
-			gap: 2rem;
-			align-items: center;
+	.year-group {
+		display: grid;
+		grid-template-columns: 7.5rem minmax(0, 1fr);
+		gap: 1.5rem;
+		align-items: start;
+	}
 
-			.post-date {
-				font-size: 90%;
+	.year-marker {
+		position: sticky;
+		top: calc(var(--header-height) + 1.25rem);
+		display: flex;
+		align-items: baseline;
+		gap: 0.5rem;
+
+		h2 {
+			margin: 0;
+			font-size: 1.65rem;
+			font-weight: 800;
+			color: var(--link);
+		}
+
+		.year-count {
+			font-size: 0.78rem;
+			font-weight: 600;
+			color: var(--text-subtle);
+		}
+	}
+
+	.year-posts {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.85rem;
+	}
+
+	.archive-item {
+		@include mixins.surface-card;
+		padding: 1.25rem 1.5rem;
+		display: grid;
+		grid-template-columns: 4.5rem minmax(0, 1fr);
+		gap: 1.25rem;
+		align-items: baseline;
+		transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+
+		&:hover {
+			border-color: var(--border-strong);
+			background: var(--surface-hover);
+			transform: translateX(3px);
+		}
+
+		.post-date {
+			font-size: 0.82rem;
+			font-weight: 600;
+			color: var(--text-subtle);
+			white-space: nowrap;
+		}
+
+		.archive-item-title {
+			display: inline-block;
+			font-size: 1.08rem;
+			font-weight: 700;
+			color: var(--text-strong);
+			text-decoration: none;
+			margin-bottom: 0.35rem;
+
+			&:hover {
+				color: var(--accent-warm);
 			}
+		}
+
+		.archive-item-excerpt {
+			margin: 0 0 0.75rem;
+			font-size: 0.92rem;
+			color: var(--text-muted);
+			line-height: 1.6;
+		}
+
+		.tag-list {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.35rem;
+
+			a {
+				@include mixins.tag;
+			}
+		}
+	}
+}
+
+@media (max-width: 720px) {
+	.posts-archive {
+		.year-group {
+			grid-template-columns: 1fr;
+			gap: 0.85rem;
+		}
+
+		.year-marker {
+			position: static;
+		}
+
+		.archive-item {
+			grid-template-columns: 1fr;
+			gap: 0.35rem;
+			padding: 1.15rem 1.25rem;
 		}
 	}
 }

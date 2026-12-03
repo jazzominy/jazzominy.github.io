@@ -1,0 +1,69 @@
+<header class="site-header">
+	<div class="header-inner">
+		<a href="/" class="brand" aria-label="Jasmine Hirpara — Home">
+			<img class="brand-avatar" alt="Jasmine Hirpara" width="38" height="38" src="/assets/img/jh.jpg">
+			<svg class="brand-wordmark" width="185" height="30" viewBox="0 0 230 38" xmlns="http://www.w3.org/2000/svg" aria-labelledby="svgTitle svgDesc">
+				<title id="svgTitle">Jasmine Hirpara</title>
+				<desc id="svgDesc">An animated gradient text mask displaying the author's name Jasmine Hirpara</desc>
+				<defs>
+					<mask id="text-mask" x="0" y="0" width="100%" height="100%">
+						<text x="2" y="27"
+							font-family="Montserrat, sans-serif"
+							font-weight="700"
+							font-style="italic"
+							font-size="1.5rem"
+							fill="#fff">Jasmine Hirpara</text>
+					</mask>
+					<linearGradient id="gradient" x1="0" x2=".5" y1=".01" y2="0">
+						<stop offset="0" stop-color="#fdf1cb"></stop>
+						<stop offset="0.45" stop-color="#eca9bb"></stop>
+						<stop offset="1" stop-color="#ed73a8"></stop>
+						<animate attributeName="x1" from="0" to="1" repeatCount="indefinite" dur="6s" />
+					</linearGradient>
+				</defs>
+				<rect x="0" y="0" width="100%" height="100%" fill="url(#gradient)" mask="url(#text-mask)"></rect>
+			</svg>
+		</a>
+
+		<nav class="site-nav" aria-label="Primary navigation">
+			<ul>
+				{% for item in site.data.navigation %}
+				<li>
+					{% assign is_active = false %}
+					{% if page.url == item.url %}
+						{% assign is_active = true %}
+					{% elsif item.url == "/archive/" and page.layout == "post" %}
+						{% assign is_active = true %}
+					{% elsif item.url == "/tags/" and page.layout == "tag" %}
+						{% assign is_active = true %}
+					{% endif %}
+
+					{% if is_active %}
+						<a href="{{ item.url }}" class="nav-link active" aria-current="page">
+							<i class="fa-fw fas {{ item.icon }}" aria-hidden="true"></i>
+							<span>{{ item.name }}</span>
+						</a>
+					{% else %}
+						<a href="{{ item.url }}" class="nav-link">
+							<i class="fa-fw fas {{ item.icon }}" aria-hidden="true"></i>
+							<span>{{ item.name }}</span>
+						</a>
+					{% endif %}
+				</li>
+				{% endfor %}
+			</ul>
+		</nav>
+
+		<div class="header-social">
+			<a href="https://github.com/jazzominy" title="GitHub" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+				<i class="fab fa-github" aria-hidden="true"></i>
+			</a>
+			<a href="mailto:jasmine758@rediffmail.com" title="Email" class="social-link" aria-label="Email">
+				<i class="fas fa-envelope" aria-hidden="true"></i>
+			</a>
+		</div>
+	</div>
+	{% if page.layout == "post" %}
+	<div class="reading-progress" aria-hidden="true"></div>
+	{% endif %}
+</header>

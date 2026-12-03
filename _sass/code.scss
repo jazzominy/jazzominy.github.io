@@ -1,13 +1,41 @@
-pre.highlight, p > code, h2 > code, h3 > code, h4 > code, h5 > code {
-	border-radius: 0.25rem;
-	box-shadow: inset 0 1px 10px rgba(0,0,0,.3),
-		0 1px 0 rgba(255,255,255,.1)
+pre.highlight,
+p > code,
+li > code,
+h2 > code,
+h3 > code,
+h4 > code,
+h5 > code {
+	font-family: var(--font-mono);
+	border-radius: 0.35rem;
 }
 
-div[class*="language-"] pre[class*="language-"] {
+p > code,
+li > code,
+h2 > code,
+h3 > code,
+h4 > code,
+h5 > code {
+	font-size: 0.88em;
+	padding: 0.14em 0.42em;
 	background-color: var(--bg);
+	border: 1px solid var(--border);
+	color: var(--code-color);
+}
+
+div[class*="language-"] pre[class*="language-"],
+pre.highlight {
+	background-color: var(--bg);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	padding: 1.15rem 1.25rem;
+	overflow-x: auto;
+	font-size: 0.88rem;
+	line-height: 1.65;
+	box-shadow: inset 0 1px 10px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 :not(pre) > code[class*="language-"] {
 	color: var(--code-color);
+	background: var(--bg);
+	border: 1px solid var(--border);
 }

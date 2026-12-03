@@ -1,5 +1,13 @@
-<footer id="footer">
-    <p>
-        &copy; 2024 - <script>document.write(new Date().getFullYear())</script> Jasmine Hirpara. More information about the license can be found <a href="https://github.com/jazzominy/jazzominy.github.io/blob/master/README.md" target="_blank">here</a>.
-    </p>
+<footer id="footer" class="site-footer">
+	<div class="footer-inner">
+		<p class="footer-copy">
+			&copy; 2024 &ndash; <script>document.write(new Date().getFullYear())</script> Jasmine Hirpara. More information about the license can be found <a href="https://github.com/jazzominy/jazzominy.github.io/blob/master/README.md" target="_blank" rel="noopener noreferrer">here</a>.
+		</p>
+		<div class="footer-links">
+			{% for item in site.data.navigation %}
+				<a href="{{ item.url }}">{{ item.name }}</a>
+			{% endfor %}
+			<a href="https://github.com/jazzominy" target="_blank" rel="noopener noreferrer">GitHub</a>
+		</div>
+	</div>
 </footer>
