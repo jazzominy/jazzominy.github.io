@@ -14,9 +14,9 @@
 	transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 
 	&:hover {
-		color: var(--accent-warm);
-		background-color: var(--accent-warm-soft);
-		border-color: var(--accent-warm-border);
+		color: var(--link-hover-text);
+		background-color: var(--link-hover-bg);
+		border-color: var(--tag-border);
 	}
 }
 

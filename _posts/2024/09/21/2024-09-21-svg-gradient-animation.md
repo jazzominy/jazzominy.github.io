@@ -5,7 +5,7 @@ tags: [svg gradients, animation]
 permalink: /posts/svg-gradient-animation
 ---
 
-i always wondered how could i aninamate gradients. This curiosity led me to explore the SVG gradients and the result is what i used as the backrgound for my name on the left. Lets get started with how i achieved this.
+i always wondered how could i aninamate gradients. This curiosity led me to explore the SVG gradients and the result is what i used as the backrgound for my name in the header at the top of the page. Lets get started with how i achieved this.
 
 ## SVG Gradients
 

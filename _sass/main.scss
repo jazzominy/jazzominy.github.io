@@ -4,38 +4,45 @@
 	--font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 	--font-mono: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, 'Andale Mono', monospace;
 
-	/* Midnight Editorial Studio palette */
-	--bg: #0b1017;
-	--bg-elevated: #111923;
-	--surface: rgba(19, 28, 39, 0.82);
-	--surface-solid: #131c27;
-	--surface-hover: #182433;
-	--surface-subtle: rgba(255, 255, 255, 0.04);
+	/* Original blog palette */
+	--bg: #263238;
+	--post-bg: #13232c;
+	--surface: #13232c;
+	--surface-solid: #13232c;
+	--surface-hover: #182c37;
+	--surface-subtle: rgba(19, 35, 44, 0.6);
 
-	--border: rgba(255, 255, 255, 0.08);
-	--border-strong: rgba(255, 255, 255, 0.15);
+	--tag-border: #f5f5dc4f;
+	--border: #f5f5dc26;
+	--border-strong: #f5f5dc4f;
 
-	--text: #dce4ec;
-	--text-strong: #f4f7fb;
-	--text-muted: #93a4b7;
-	--text-subtle: #6e8094;
+	--text: #b0bec5;
+	--text-strong: #dce6ea;
+	--text-muted: #98aab3;
+	--text-subtle: #7c929d;
 
-	/* Signature warm champagne + rose + cyan accents */
-	--accent-warm: #f5e6c8;
-	--accent-warm-soft: rgba(245, 230, 200, 0.1);
-	--accent-warm-border: rgba(245, 230, 200, 0.28);
-	--accent-rose: #ed73a8;
-	--accent-rose-soft: rgba(237, 115, 168, 0.14);
-	--accent-cyan: #7dd3fc;
+	--link: #f5f5dc;
+	--link-hover: #f0ffff;
+	--link-hover-bg: #f5f5dc4d;
+	--link-hover-text: #f0ffff;
+	--link-active-bg: #f5f5dcd6;
+	--link-active-text: #003753;
 
-	--link: var(--accent-warm);
-	--link-hover: #ffffff;
+	--accent-warm: #f5f5dc;
+	--accent-warm-soft: rgba(245, 245, 220, 0.14);
+	--accent-warm-border: #f5f5dc4f;
+	--accent-rose: #89bad2;
+	--accent-rose-soft: rgba(137, 186, 210, 0.14);
+	--accent-cyan: #89bad2;
+	--progress-bar: #89bad2;
 
-	--code-bg: #0d1520;
-	--code-color: #e2e8f0;
-	--note-border: #56b6c2;
-	--note-bg: rgba(86, 182, 194, 0.1);
-	--note-text-color: #d4e4e8;
+	--pic-shadow: #171717;
+	--card-shadow: #b7b7b7;
+	--code-bg: #13130e;
+	--code-color: #cccc;
+	--note-border: #5f9ea0;
+	--note-bg: #5f9ea040;
+	--note-text-color: #bdbdbd;
 
 	--header-height: 4.25rem;
 	--container-max: 66rem;
@@ -43,12 +50,12 @@
 	--radius-sm: 0.5rem;
 	--radius-md: 0.75rem;
 	--radius-lg: 1.125rem;
-	--shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.22);
-	--shadow-md: 0 12px 36px rgba(0, 0, 0, 0.34);
+	--shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+	--shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
 
-	--scrollbar-track: #0b1017;
-	--scrollbar-thumb: rgba(255, 255, 255, 0.14);
-	--scrollbar-thumb-hover: rgba(255, 255, 255, 0.26);
+	--scrollbar-track: var(--bg);
+	--scrollbar-thumb: var(--tag-border);
+	--scrollbar-thumb-hover: var(--link-hover-bg);
 }
 
 @view-transition {
@@ -94,6 +101,7 @@ html {
 	scroll-behavior: smooth;
 	scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 	scrollbar-width: thin;
+	letter-spacing: 0.0313rem;
 }
 
 body {
@@ -101,26 +109,13 @@ body {
 	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
-	background-color: var(--bg);
 	color: var(--text);
 	font: 400 1rem/1.7 var(--font-family);
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 	position: relative;
 	overflow-x: hidden;
-}
-
-/* Subtle editorial ambient glow + dot grid */
-.ambient-bg {
-	position: fixed;
-	inset: 0;
-	z-index: -1;
-	pointer-events: none;
-	background:
-		radial-gradient(60rem 36rem at 15% -8%, rgba(237, 115, 168, 0.11), transparent 65%),
-		radial-gradient(50rem 32rem at 85% -12%, rgba(125, 211, 252, 0.09), transparent 60%),
-		radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-	background-size: 100% 100%, 100% 100%, 28px 28px;
+	background: repeating-linear-gradient(35deg, #263238, #263238 2px, #5588aa1a 0, #5588aa1a 4px);
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -153,9 +148,9 @@ img {
 	position: sticky;
 	top: 0;
 	z-index: 50;
-	background: rgba(11, 16, 23, 0.78);
-	backdrop-filter: blur(16px) saturate(140%);
-	-webkit-backdrop-filter: blur(16px) saturate(140%);
+	background: rgba(19, 35, 44, 0.88);
+	backdrop-filter: blur(14px) saturate(130%);
+	-webkit-backdrop-filter: blur(14px) saturate(130%);
 	border-bottom: 1px solid var(--border);
 }
 
@@ -182,8 +177,8 @@ img {
 		height: 38px;
 		border-radius: 999px;
 		object-fit: cover;
-		border: 2px solid rgba(237, 115, 168, 0.45);
-		box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+		border: 2px solid var(--tag-border);
+		box-shadow: 0 2px 8px var(--pic-shadow);
 		transition: transform 0.25s ease, border-color 0.25s ease;
 	}
 
@@ -230,14 +225,14 @@ img {
 		}
 
 		&:hover {
-			color: var(--text-strong);
-			background: rgba(255, 255, 255, 0.06);
+			color: var(--link-hover-text);
+			background: var(--link-hover-bg);
 		}
 
 		&.active {
-			color: #0b1017;
-			background: linear-gradient(135deg, #fdf1cb 0%, #f1b6c8 100%);
-			box-shadow: 0 2px 10px rgba(237, 115, 168, 0.25);
+			color: var(--link-active-text);
+			background: var(--link-active-bg);
+			box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
 
 			i {
 				opacity: 1;
@@ -308,7 +303,7 @@ nav.breadcrumb {
 	}
 
 	.crumb-sep {
-		opacity: 0.5;
+		font-weight: 600;
 	}
 
 	.page-title {
@@ -336,13 +331,14 @@ nav.breadcrumb {
 }
 
 .btn-primary {
-	color: #0b1017;
-	background: linear-gradient(135deg, #fdf1cb 0%, #f0b0c6 100%);
-	box-shadow: 0 4px 18px rgba(237, 115, 168, 0.22);
+	color: var(--link-active-text);
+	background: var(--link-active-bg);
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 
 	&:hover {
-		color: #0b1017;
-		box-shadow: 0 6px 24px rgba(237, 115, 168, 0.34);
+		color: var(--link-active-text);
+		background: var(--link);
+		box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 	}
 }
 
@@ -396,7 +392,7 @@ nav.breadcrumb {
 /* Footer */
 .site-footer {
 	border-top: 1px solid var(--border);
-	background: rgba(11, 16, 23, 0.65);
+	background: rgba(19, 35, 44, 0.85);
 	padding: 1.75rem 0;
 	font-size: 0.84rem;
 	color: var(--text-subtle);
@@ -450,7 +446,7 @@ nav.breadcrumb {
 }
 
 .title {
-	margin-bottom: 1.5rem;
+	text-align: center;
 }
 
 @keyframes slide-left {
@@ -460,6 +456,7 @@ nav.breadcrumb {
 
 .slider {
 	display: inline-block;
+	margin-right: 0.5rem;
 	animation: slide-left 1s 1;
 }
 
@@ -641,7 +638,7 @@ details > section {
 		font-size: clamp(4.5rem, 12vw, 6.5rem);
 		font-weight: 800;
 		line-height: 1;
-		background: linear-gradient(135deg, #fdf1cb 0%, #ed73a8 100%);
+		background: linear-gradient(135deg, var(--link) 0%, var(--progress-bar) 100%);
 		-webkit-background-clip: text;
 		background-clip: text;
 		color: transparent;

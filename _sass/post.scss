@@ -11,10 +11,10 @@
 	left: 0;
 	right: 0;
 	bottom: -1px;
-	height: 2.5px;
+	height: 3px;
 	transform-origin: 0 50%;
 	transform: scaleX(0);
-	background: linear-gradient(90deg, #fdf1cb 0%, #ed73a8 55%, #7dd3fc 100%);
+	background: linear-gradient(90deg, var(--progress-bar) 0%, var(--link) 100%);
 }
 
 @supports (animation-timeline: scroll()) {
@@ -26,7 +26,6 @@
 
 /* Editorial Article Container */
 article.post {
-	max-width: var(--reading-max);
 	margin: 0 auto 2rem;
 	padding: clamp(1.5rem, 4vw, 3rem);
 	@include mixins.surface-card;
@@ -68,7 +67,7 @@ article.post {
 			font-weight: 800;
 			line-height: 1.18;
 			letter-spacing: -0.025em;
-			color: var(--text-strong);
+			color: var(--text);
 		}
 
 		.post-tags {
@@ -148,7 +147,7 @@ article.post {
 		img {
 			border-radius: var(--radius-md);
 			border: 1px solid var(--border);
-			margin: 1rem 0;
+			margin: 1rem auto;
 		}
 
 		table {
@@ -183,8 +182,8 @@ article.post {
 		padding: 0.32rem 0.7rem;
 		border: 1px solid var(--border-strong);
 		border-radius: var(--radius-sm);
-		background-color: rgba(11, 16, 23, 0.85);
-		color: var(--text-muted);
+		background-color: var(--post-bg);
+		color: var(--text);
 		font-family: var(--font-family);
 		font-size: 0.76rem;
 		font-weight: 600;
@@ -192,9 +191,9 @@ article.post {
 		transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
 
 		&:hover {
-			color: var(--accent-warm);
+			color: var(--link-hover-text);
 			border-color: var(--accent-warm-border);
-			background-color: var(--surface-hover);
+			background-color: var(--link-hover-bg);
 		}
 	}
 
@@ -204,7 +203,7 @@ article.post {
 		gap: 0.9rem;
 		margin: 1.5rem 0;
 		padding: 1rem 1.2rem;
-		border: 1px solid rgba(86, 182, 194, 0.35);
+		border: 1px solid var(--note-border);
 		border-left: 4px solid var(--note-border);
 		border-radius: var(--radius-md);
 		background-color: var(--note-bg);

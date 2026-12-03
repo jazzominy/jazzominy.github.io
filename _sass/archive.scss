@@ -25,10 +25,7 @@
 			margin: 0;
 			font-size: 1.65rem;
 			font-weight: 800;
-			background: linear-gradient(135deg, #fdf1cb 0%, #ed73a8 100%);
-			-webkit-background-clip: text;
-			background-clip: text;
-			color: transparent;
+			color: var(--link);
 		}
 
 		.year-count {
